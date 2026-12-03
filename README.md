@@ -45,6 +45,14 @@ gives the parameters, the error definition, the acceptance threshold
   accelerations with a general linear solve, which stops improving at about
   3×10⁻⁹.
 
+## Scoring kit
+
+[`scoring-kit/`](scoring-kit) scores a solution from any formulation against the
+reference in one step, in Python or MATLAB. It reports the benchmark error, the
+error in each coordinate and in energy, and the error through each of the 11
+passages of the pole through the vertical, on a 0.5 µs grid built from the 30-digit
+quadrature solution. See [`scoring-kit/README.md`](scoring-kit/README.md).
+
 ## Reproducing
 
 ```bash

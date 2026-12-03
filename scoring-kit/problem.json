@@ -1,0 +1,63 @@
+{
+  "name": "Cart-pole with a light cart",
+  "library": "IFToMM Library of Computational Benchmark Problems",
+  "problem_page": "https://www.iftomm-multibody.org/benchmark/problem/Cart-pole_with_a_light_cart/",
+  "units": "SI",
+  "parameters": {
+    "M_cart_kg": 1e-06,
+    "m_bob_kg": 1.0,
+    "l_pole_m": 1.0,
+    "g_m_per_s2": 9.81
+  },
+  "description": "A cart of mass M slides without friction along a horizontal track (x axis). A massless pole of length l, pinned to the cart, carries a point mass m at its tip. Gravity acts in the -y direction.",
+  "coordinates": {
+    "x": "horizontal position of the cart (m)",
+    "theta": "angle of the pole from the downward vertical (rad), positive anticlockwise; the bob is at (x + l sin(theta), -l cos(theta)). theta is not wrapped"
+  },
+  "initial_conditions": {
+    "x": 0.0,
+    "theta": 1.5707963267948966,
+    "xdot": 0.0,
+    "thetadot": 0.0,
+    "note": "theta(0) = pi/2: the pole starts horizontal and at rest"
+  },
+  "energy": {
+    "formula": "E = 0.5 (M + m) xdot^2 + m l xdot thetadot cos(theta) + 0.5 m l^2 thetadot^2 - m g l cos(theta)",
+    "E0_J": -6.006892549817768e-16
+  },
+  "simulation": {
+    "t_start_s": 0.0,
+    "t_end_s": 10.0,
+    "output_step_s": 0.01,
+    "n_output_times": 1001
+  },
+  "error_definition": {
+    "formula": "e = sqrt( (1/n) * sum_i [ ((x_i - x_ref_i)/l)^2 + (theta_i - theta_ref_i)^2 ] )",
+    "samples": "the n = 1001 output times t_i = 0.01 (i - 1) s, i = 1..1001",
+    "acceptance_threshold": 1e-06
+  },
+  "crossings": {
+    "count": 11,
+    "times_s": [
+      "0.45152453568165886365",
+      "1.354573607044976591",
+      "2.2576226784082943183",
+      "3.1606717497716120456",
+      "4.0637208211349297729",
+      "4.9667698924982475002",
+      "5.8698189638615652275",
+      "6.7728680352248829548",
+      "7.6759171065882006821",
+      "8.5789661779515184094",
+      "9.4820152493148361367"
+    ],
+    "quarter_period_s": "0.4515245356816588636537578",
+    "peak_abs_thetadot_rad_per_s": 4429.449132792925,
+    "note": "The pole passes through the vertical (theta = 0) at t_k = (2k + 1) Q, k = 0..10. Each passage is a spike in |thetadot| about a microsecond wide at half maximum.",
+    "window": {
+      "half_width_s": 5e-05,
+      "step_s": 5e-07,
+      "points_per_crossing": 201
+    }
+  }
+}
